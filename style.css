@@ -1,8 +1,11 @@
+* {
+	box-sizing: border-box;
+}
+
 .imagetitle
 {
 	display: none;
 }
-
 .flying-cat
 {
 	display: none;
@@ -13,41 +16,144 @@
 	pointer-events: none;
 }
 
-.maincontent {
-font-family: Arial, Helvetica, sans-serif;
-display: flex;
-justify-content: center;
-min-height: 90vh;
+body {
+	/*background-image: url("img/fondo.gif");*/
+	background-color: #BBCCBB;
+	margin: 0;
+	padding: 16px;
+	font-family: sans-serif;
 }
 
-h1
-{
-	font-weight: 900;
+header,
+nav,
+body > h3,
+body > table,
+footer {
+	max-width: 960px;
+	margin-left: auto;
+	margin-right: auto;
 }
 
-body
-{
- background-color: #BBCCBB;
+header img {
+	max-width: 100%;
+	height: auto;
+	display: block;
 }
 
-table
-{
- border: dotted;
- border-width: 1px;
- border-collapse: separate;
- border-spacing: 4px;
- padding: 0px;
- background-color: #afafaf;
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
 }
 
-th 
-{
- padding: 2px 32px;
- background-color: #C0FFC0;
+nav h1 {
+	margin: 0;
 }
 
-td 
-{
- padding: 2px 32px;
- background-color: #FFFFFF;
+/* Tablas adaptables en escritorio y móviles */
+table {
+	width: 100%;
+	border: dotted 1px #333;
+	border-collapse: separate;
+	border-spacing: 4px;
+	padding: 4px;
+	background-color: #afafaf;
+	margin-bottom: 16px;
+}
+
+th {
+	padding: 8px 16px;
+	background-color: #C0FFC0;
+	text-align: left;
+}
+
+td {
+	padding: 8px 16px;
+	background-color: #FFFFFF;
+}
+
+/* Controles de formulario cómodos en cualquier pantalla */
+select,
+input[type="text"],
+input[type="datetime-local"],
+input[type="button"] {
+	font-size: 1rem;
+	padding: 6px 10px;
+	max-width: 100%;
+}
+
+input[type="button"] {
+	cursor: pointer;
+}
+
+/* Tabla de lista de turnos con scroll horizontal si la pantalla es muy estrecha */
+#turnos {
+	display: block;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+#turnos thead,
+#turnos tbody {
+	width: 100%;
+}
+
+/* Ajustes específicos para pantallas pequeñas (móviles) */
+@media (max-width: 640px) {
+	body {
+		padding: 10px;
+	}
+
+	/* Apila las celdas del formulario en columna para que no se corten los inputs */
+	body > table:not(#turnos) thead {
+		display: none;
+	}
+
+	body > table:not(#turnos),
+	body > table:not(#turnos) tbody,
+	body > table:not(#turnos) tr,
+	body > table:not(#turnos) td {
+		display: block;
+		width: 100%;
+	}
+
+	body > table:not(#turnos) td {
+		margin-bottom: 6px;
+	}
+
+	body > table:not(#turnos) td:last-child {
+		margin-bottom: 0;
+	}
+
+	input[type="text"],
+	input[type="datetime-local"],
+	input[type="button"],
+	select {
+		width: 100%;
+	}
+
+	th,
+	td {
+		padding: 8px 10px;
+		font-size: 0.9rem;
+	}
+}
+
+input[type="button"],
+button {
+	transition: transform 0.18s ease;
+	will-change: transform;
+}
+
+input[type="button"]:hover,
+button:hover {
+	transform: translateY(px);
+}
+
+input[type="button"]:active,
+button:active {
+	transform: translateY(0px) scale(0.98);
 }

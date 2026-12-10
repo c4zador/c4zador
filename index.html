@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <link id="hoja-estilo" rel="stylesheet" href="style.css">
+        <link id="hoja-estilo" rel="stylesheet" href="style2.css">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>PEDIR UN TURNO</title>
@@ -20,45 +20,45 @@
 		<h2>Turnos</h2>
 		<input type="button" id="alternar-css" value="Alternar Estilo">
 		</nav>
-		<body>
-			<h3>
-			<select id="modos">
-			<option value="crear">Crear</option>
-			<option value="editar">Editar</option>
-			<option value="borrar">Borrar</option>
-			</select> Turno
-			</h3>
-			<table>
-				<thead>
-					<tr>
-						<th>Cliente</th>
-						<th>Fecha y hora</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td>
-							<input type="text" id="cliente">
-						</td>
-						<td><input type="datetime-local" id="fechahora"></td>
-						</td>
-						<td><input type="button" id="crearturno" value="Crear turno"></td>
-					</tr>
-				</tbody>
-			</table>
-			<h3>Lista de turnos</h3>
-			<table id="turnos">
-				<thead>
-					<tr id="tableheader">
-						<th>Turno</th>
-						<th>Cliente</th>
-						<th>Fecha-hora Turno</th>
-						<th>Fecha-hora Creado</th>
-					</tr>
-				</thead>
-				<tbody id="turnos_contenido">
-				</tbody>
-			</table>
+		<body class="shake">
+				<h3>
+				<select id="modos">
+				<option value="crear">Crear</option>
+				<option value="editar">Editar</option>
+				<option value="borrar">Borrar</option>
+				</select> Turno
+				</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>Cliente</th>
+							<th>Fecha y hora</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<input type="text" id="cliente">
+							</td>
+							<td><input type="datetime-local" id="fechahora"></td>
+							</td>
+							<td><input type="button" id="crearturno" value="Crear turno"></td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>Lista de turnos</h3>
+				<table id="turnos">
+					<thead>
+						<tr id="tableheader">
+							<th>Turno</th>
+							<th>Cliente</th>
+							<th>Fecha-hora Turno</th>
+							<th>Fecha-hora Creado</th>
+						</tr>
+					</thead>
+					<tbody id="turnos_contenido">
+					</tbody>
+				</table>
 		</body>
 		<footer>
 		</footer>
