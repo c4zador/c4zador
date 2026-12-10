@@ -99,7 +99,7 @@ if (botonAlternarCss) {
 
 const botones = document.querySelectorAll('input[type="button"], button');
 
-if(hojaEstilo.getAttribute("href") === "style_alt.css")
+if(hojaEstilo.getAttribute("href") === "style_alt.css") 
 {
 function nuevaPosicionBoton(boton, x,y)
 {
@@ -122,9 +122,16 @@ botones.forEach((boton) => {
 		
 	});
 	boton.addEventListener("click", () => {
+		const maxX = window.innerWidth - boton.offsetWidth;
+		const maxY = window.innerHeight - boton.offsetHeight;
+
+		const randomX = Math.max(0, Math.floor(Math.random() * maxX));
+		const randomY = Math.max(0, Math.floor(Math.random() * maxY));
+		
 		const hue = Math.floor(Math.random() * 360);
 		boton.style.backgroundColor = `hsl(${hue}, 75%, 60%)`;
 		boton.style.color = "#111111";
+		setTimeout(nuevaPosicionBoton, 200, boton, randomX, randomY);
 	});
 });
 }
