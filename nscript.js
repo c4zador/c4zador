@@ -1,3 +1,72 @@
+// CODIGO DE PERSISTENCIA LOCAL
+
+const CLAVE_TURNOS = "turnos_guardados_v1";
+const CLAVE_CONTADOR = "contador_turnos_v1";
+
+function guardarTurnosEnLocal() {
+	const datosPlanos = listaDeTurnos.map((item) => ({
+		turno: item.turno,
+		cliente: item.cliente,
+		fecha_turno: {
+			minutes: item.fecha_turno.minutes,
+			hours: item.fecha_turno.hours,
+			day: item.fecha_turno.day,
+			month: item.fecha_turno.month,
+			year: item.fecha_turno.year
+		},
+		fecha_creada: {
+			minutes: item.fecha_creada.minutes,
+			hours: item.fecha_creada.hours,
+			day: item.fecha_creada.day,
+			month: item.fecha_creada.month,
+			year: item.fecha_creada.year
+		}
+	}));
+
+	localStorage.setItem(CLAVE_TURNOS, JSON.stringify(datosPlanos));
+	localStorage.setItem(CLAVE_CONTADOR, String(contadorDeTurnos));
+}
+
+function cargarTurnosDesdeLocal() {
+	const rawTurnos = localStorage.getItem(CLAVE_TURNOS);
+	const rawContador = localStorage.getItem(CLAVE_CONTADOR);
+
+	if (rawContador !== null && !Number.isNaN(parseInt(rawContador, 10))) {
+		contadorDeTurnos = parseInt(rawContador, 10);
+	}
+
+	if (!rawTurnos) return;
+
+	try {
+		const parseados = JSON.parse(rawTurnos);
+		if (!Array.isArray(parseados)) return;
+
+		listaDeTurnos.length = 0;
+
+		for (const item of parseados) {
+			const ft = item.fecha_turno;
+			const fc = item.fecha_creada;
+
+			const turnoRestaurado = new Turno(
+				item.cliente,
+				new LocalDate(ft.minutes, ft.hours, ft.day, ft.month, ft.year)
+			);
+			turnoRestaurado.turno = item.turno;
+			turnoRestaurado.fecha_creada = new LocalDate(
+				fc.minutes,
+				fc.hours,
+				fc.day,
+				fc.month,
+				fc.year
+			);
+
+			listaDeTurnos.push(turnoRestaurado);
+		}
+	} catch (error) {
+		console.error("No se pudieron cargar los turnos guardados:", error);
+	}
+}
+
 // CODIGO PARA CAMBIAR DE ESTILO CSS
 
 const hojaEstilo = document.getElementById("hoja-estilo");
@@ -182,6 +251,7 @@ function crearTurno() {
 	contadorDeTurnos += 1;
 
 	limpiarFormulario();
+	guardarTurnosEnLocal();
 	actualizarTurnos();
 }
 
@@ -197,6 +267,7 @@ function editarTurno() {
 	turno.fecha_turno = dateStringToDate(entradaFecha.value);
 
 	limpiarFormulario();
+	guardarTurnosEnLocal();
 	actualizarTurnos();
 }
 
@@ -208,6 +279,7 @@ function borrarTurno() {
 
 	listaDeTurnos.splice(indiceSeleccionado, 1);
 	limpiarFormulario();
+	guardarTurnosEnLocal();
 	actualizarTurnos();
 }
 
@@ -266,4 +338,5 @@ function actualizarTurnos() {
 
 selectorModo.addEventListener("change", cambiarModo);
 botonAccion.addEventListener("click", ejecutarAccionSegunModo);
+cargarTurnosDesdeLocal()
 cambiarModo();
