@@ -99,7 +99,7 @@ if (botonAlternarCss) {
 
 const botones = document.querySelectorAll('input[type="button"], button');
 
-if(hojaEstilo.getAttribute("href") === "style2_alt.css")
+if(hojaEstilo.getAttribute("href") === "style_alt.css")
 {
 function nuevaPosicionBoton(boton, x,y)
 {
