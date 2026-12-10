@@ -1,0 +1,99 @@
+.texttitle
+{
+	display: none;
+}
+
+.flying-cat
+{
+	height: 90%;
+	width: 90%;
+	position: absolute;
+	z-index: 69420;
+	pointer-events: none;
+	align-items: center;
+	
+}
+.flying-cat img
+{
+	animation: volar 8s linear infinite;
+	width: 128px;
+	height: 90px;
+}
+
+.flying-cat *
+{
+	pointer-events: none;
+}
+
+.maincontent {
+font-family: Arial, Helvetica, sans-serif;
+display: flex;
+justify-content: center;
+min-height: 90vh;
+animation: shake 0.25s linear infinite;
+}
+
+@keyframes volar {
+	0% {
+		transform: translate(-5vw, 40vh);
+	}
+	25% {
+		transform: translate(25vw, 60vh);
+	}
+	50% {
+		transform: translate(50vw, 40vh);
+	}
+	75% {
+		transform: translate(75vw, 60vh);
+	}
+	100% {
+		transform: translate(105vw, 40vh);
+	}
+}
+
+@keyframes shake {
+	0% {
+		transform: translate(1px, -1px);
+	}
+	25% {
+		transform: translate(-2px, 1px);
+	}
+	50% {
+		transform: translate(0px, -2px);
+	}
+	75% {
+		transform: translate(-1px, 0px);
+	}
+	100% {
+		transform: translate(2px, -1px);
+	}
+}
+
+body
+{
+ font-family: "Times New Roman", Times, serif;
+ background-image: url("img/fondo.gif");
+ background-color: #cccccc;
+}
+
+table
+{
+ border: dotted;
+ border-width: 1px;
+ border-collapse: separate;
+ border-spacing: 4px;
+ padding: 0px;
+ background-color: #afafaf;
+}
+
+th 
+{
+ padding: 2px 32px;
+ background-color: #C0FFC0;
+}
+
+td 
+{
+ padding: 2px 32px;
+ background-color: #FFFFFF;
+}

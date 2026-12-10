@@ -1,0 +1,53 @@
+.imagetitle
+{
+	display: none;
+}
+
+.flying-cat
+{
+	display: none;
+	pointer-events: none;
+}
+.flying-cat *
+{
+	pointer-events: none;
+}
+
+.maincontent {
+font-family: Arial, Helvetica, sans-serif;
+display: flex;
+justify-content: center;
+min-height: 90vh;
+}
+
+h1
+{
+	font-weight: 900;
+}
+
+body
+{
+ background-color: #BBCCBB;
+}
+
+table
+{
+ border: dotted;
+ border-width: 1px;
+ border-collapse: separate;
+ border-spacing: 4px;
+ padding: 0px;
+ background-color: #afafaf;
+}
+
+th 
+{
+ padding: 2px 32px;
+ background-color: #C0FFC0;
+}
+
+td 
+{
+ padding: 2px 32px;
+ background-color: #FFFFFF;
+}
