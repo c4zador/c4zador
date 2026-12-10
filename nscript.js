@@ -99,39 +99,34 @@ if (botonAlternarCss) {
 
 const botones = document.querySelectorAll('input[type="button"], button');
 
-if(hojaEstilo.getAttribute("href") === "style_alt.css") 
+if(hojaEstilo.getAttribute("href") === "style_alt.css")
 {
-function nuevaPosicionBoton(boton, x,y)
+function nuevaPosicionBoton(boton)
 {
+	const maxX = window.innerWidth - boton.offsetWidth;
+	const maxY = window.innerHeight - boton.offsetHeight;
+
+	const randomX = Math.max(0, Math.floor(Math.random() * maxX));
+	const randomY = Math.max(0, Math.floor(Math.random() * maxY));
+		
 	boton.style.position = "fixed";
-	boton.style.left = `${x}px`;
-	boton.style.top = `${y}px`;
+	boton.style.left = `${randomX}px`;
+	boton.style.top = `${randomY}px`;
 	boton.style.zIndex = "9998";
 }
 
 botones.forEach((boton) => {
 	boton.style.transition = "background-color 0.2s ease, color 0.2s ease";
 	boton.addEventListener("mouseenter", () => {
-		const maxX = window.innerWidth - boton.offsetWidth;
-		const maxY = window.innerHeight - boton.offsetHeight;
-
-		const randomX = Math.max(0, Math.floor(Math.random() * maxX));
-		const randomY = Math.max(0, Math.floor(Math.random() * maxY));
 		
-		setTimeout(nuevaPosicionBoton, 200, boton, randomX, randomY);
+		setTimeout(nuevaPosicionBoton, 200, boton);
 		
 	});
 	boton.addEventListener("click", () => {
-		const maxX = window.innerWidth - boton.offsetWidth;
-		const maxY = window.innerHeight - boton.offsetHeight;
-
-		const randomX = Math.max(0, Math.floor(Math.random() * maxX));
-		const randomY = Math.max(0, Math.floor(Math.random() * maxY));
-		
 		const hue = Math.floor(Math.random() * 360);
 		boton.style.backgroundColor = `hsl(${hue}, 75%, 60%)`;
 		boton.style.color = "#111111";
-		setTimeout(nuevaPosicionBoton, 200, boton, randomX, randomY);
+		setTimeout(nuevaPosicionBoton, 200, boton);
 	});
 });
 }
